@@ -277,7 +277,7 @@ export function initGift({ canvas, kd, km, tops }) {
       cur.y * halfH + hover * halfH * 1.1 + fy * halfH * .16,
       Math.sin(t * .9) * .15,
     );
-    const S = halfH * 2 * .34 * cur.s; // the gift ≈ a third of the viewport height
+    const S = halfH * 2 * .272 * cur.s; // the gift ≈ a quarter of the viewport height (was .34, a third; 20% smaller)
     flight.scale.setScalar(S);
     flight.rotation.set(0, (-cur.yaw + fx * 24) * DEG, 0);
     // camera-space lean: front face tips up toward a high cursor, top leans toward a sideways one
