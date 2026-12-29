@@ -88,13 +88,28 @@ class ApiClient {
         statusCode: e.response?.statusCode,
       );
     }
-    throw ApiException(
-      'network_error',
-      e.type == DioExceptionType.connectionError
-          ? 'Could not reach genie. Check your connection.'
-          : (e.message ?? 'Network error'),
-      statusCode: e.response?.statusCode,
-    );
+    // Anything without the API's error envelope came from somewhere else (a proxy,
+    // a host that no longer exists, a dropped connection). Dio's own message is
+    // written for developers, so it is never shown.
+    final status = e.response?.statusCode;
+    throw ApiException('network_error', _plainMessage(e.type, status), statusCode: status);
+  }
+
+  static String _plainMessage(DioExceptionType type, int? status) {
+    switch (type) {
+      case DioExceptionType.connectionError:
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        return 'Could not reach genie. Check your connection and try again.';
+      default:
+        break;
+    }
+    if (status == 404) {
+      return 'genie could not complete that (error 404). Please update the app and try again.';
+    }
+    final suffix = status == null ? '' : ' (error $status)';
+    return 'Something went wrong$suffix. Please try again.';
   }
 
   Future<T> _unwrap<T>(Future<Response<dynamic>> future) async {
