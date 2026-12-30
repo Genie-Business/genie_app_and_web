@@ -3,7 +3,7 @@ description: "genie — the wishlist app for people who love giving."
 publish_to: "none"
 # Keep the build number above 2001: earlier APKs were built per-ABI, which adds 2000,
 # and Android refuses to install a lower number over a higher one.
-version: 0.1.0+2007
+version: 0.1.0+2008
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

@@ -85,10 +85,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
 
       // Account exists but the email isn't verified — resume sign-up at the
-      // code screen. Still let them move around the auth flow (e.g. to sign in
-      // as someone else).
+      // code screen. That includes leaving the sign-in screen, which is where
+      // this state usually begins. ("Not you?" on the code screen signs out
+      // first, so it can still get back there.)
       if (status == AuthStatus.pendingVerification) {
-        if (loc.startsWith('/auth/verify') || onAuthFlow) return null;
+        if (onAuthFlow && loc != '/auth/sign-in') return null;
         final email = Uri.encodeComponent(auth.pendingEmail ?? '');
         final code = auth.pendingCode;
         return '/auth/verify?email=$email${code != null ? '&code=$code' : ''}';

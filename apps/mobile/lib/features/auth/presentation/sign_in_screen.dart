@@ -40,6 +40,12 @@ class _State extends ConsumerState<SignInScreen> {
       // Router redirects on auth state change.
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      // Not from the server: the phone's secure storage, or a reply we can't read.
+      if (mounted) {
+        setState(() => _error =
+            'genie could not sign you in. Please try again, or reinstall the app if it keeps happening.');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
